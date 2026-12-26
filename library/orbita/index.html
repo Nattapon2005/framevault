@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Orbita — Saturn Expedition</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="space" aria-hidden="true"></canvas>
+<header>
+<button id="home" aria-label="Orbita home"><svg viewBox="0 0 64 46" fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="23" r="18"/><ellipse cx="32" cy="23" rx="33" ry="7" transform="rotate(-29 32 23)"/></svg>ORBITA</button>
+<button id="menu" aria-haspopup="dialog">Flight plan <i></i></button>
+</header>
+<article aria-live="polite">
+<div id="category">Solar system &nbsp; / &nbsp; Planet VI</div>
+<h1>Saturn</h1>
+<p>Fly through the rings of a gas giant and into the shadow of its far side.</p>
+<button id="next"><span>↓</span><b>Scroll to explore</b></button>
+</article>
+<footer><nav aria-label="Journey"></nav><output>01 / 04</output></footer>
+</main>
+<dialog aria-label="Flight plan"><button id="close" aria-label="Close">×</button><h2>Flight plan</h2><div id="routes"></div></dialog>
+<script src="render.js"></script>
+<script src="flight.js"></script>
+</body></html>

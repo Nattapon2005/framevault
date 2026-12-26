@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#11141c" />
+    <title>Veloce — Apex V12</title>
+    <meta
+      name="description"
+      content="Discover the Veloce Apex V12 concept, its performance, aerodynamics and cockpit."
+    />
+    <link rel="icon" type="image/svg+xml" href="./mark.svg" />
+    <link rel="preload" as="image" href="./frames/000.webp" />
+    <script type="module" crossorigin src="./assets/index-BAm_jOjU.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C8cSEvp5.css">
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="emblem" viewBox="0 0 56 36">
+        <path fill="currentColor" stroke="none" d="M0 3h12L23 22 39 3h15L26 34h-9Z M18 3h15L23 15Z" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></symbol>
+      <symbol id="compress" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6" /></symbol>
+      <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
+      <symbol id="replay" viewBox="0 0 24 24"><path d="M3 4v7h7m-7 0a9 9 0 1 1 1 5" /></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5" /></symbol>
+    </svg>
+    <div id="loader">
+      <strong>VELOCE</strong>
+      <div><i></i></div>
+      <small>Preparing the drive</small>
+    </div>
+    <div id="runway"></div>
+    <main id="stage">
+      <canvas
+        id="film"
+        width="1280"
+        height="720"
+        aria-label="Apex driving on a desert runway and entering the cockpit"
+      ></canvas>
+      <header>
+        <a class="brand" href="#stage" data-go="0" aria-label="Veloce home"
+          ><svg><use href="#emblem" /></svg><span>Veloce</span></a
+        >
+        <nav aria-label="Tour" id="navigation">
+          <button data-go="0" aria-current="step">Overview</button><button data-go="110">Performance</button>
+          <button data-go="192">Aerodynamics</button><button data-go="340">Cockpit</button
+          ><button id="designLink">Design</button>
+        </nav>
+        <div class="tools">
+          <button id="sound" aria-pressed="false" aria-label="Engine sound">
+            <i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span>Sound off</span>
+          </button>
+          <button data-pass class="outline">
+            Configure <svg><use href="#diagonal" /></svg>
+          </button>
+          <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation">
+            <i></i><i></i>
+          </button>
+        </div>
+      </header>
+      <div id="markers"></div>
+      <div class="rail" aria-label="Chapters">
+        <button data-go="0" aria-label="Overview">01</button
+        ><button data-go="110" aria-label="Performance">02</button>
+        <button data-go="192" aria-label="Aerodynamics">03</button
+        ><button data-go="340" aria-label="Cockpit">04</button>
+      </div>
+      <section class="story">
+        <div class="text">
+          <p class="kicker" id="chapter">01 / Veloce concept</p>
+          <h1 id="heading">APEX</h1>
+          <p id="description">Engineering beyond limits.</p>
+        </div>
+        <div class="figures">
+          <div><b>950</b> hp<small>Max power</small></div>
+          <div><b>2.4</b> s<small>0–100 km/h</small></div>
+          <div><b>365</b> km/h<small>Top speed</small></div>
+        </div>
+        <div id="telemetry" hidden>
+          <div><strong id="velocity"></strong> km/h <small>Simulated speed</small></div>
+          <div>
+            <b id="revs"></b> rpm
+            <div class="tach"></div>
+          </div>
+          <div>
+            <svg viewBox="0 0 120 32">
+              <path stroke="#ffffff57" d="M1 30 Q25 1 62 4 T119 18" />
+              <path id="curve" stroke="var(--accent)" pathLength="100" d="M1 30 Q25 1 62 4 T119 18" /></svg
+            ><small>Torque curve</small>
+          </div>
+        </div>
+        <button class="primary" id="nextChapter">
+          <span>Explore performance</span><svg><use href="#arrow" /></svg>
+        </button>
+      </section>
+      <div class="base">
+        <button id="full" aria-label="Fullscreen">
+          <svg><use href="#expand" /></svg>
+        </button>
+        <button id="travel" aria-label="Scroll to next chapter"><span class="mouse"></span></button>
+      </div>
+    </main>
+    <article id="collection">
+      <section id="design" aria-labelledby="designTitle">
+        <video id="designFilm" muted playsinline loop preload="none" aria-hidden="true"></video>
+        <div>
+          <p class="kicker">05 / Apex design</p>
+          <h2 id="designTitle">Apex in motion</h2>
+          <button class="outline" id="viewGallery">View gallery <svg><use href="#diagonal" /></svg></button>
+        </div>
+        <button id="toggleFilm" aria-label="Play design film">▶</button>
+      </section>
+      <section class="gallery" id="gallery">
+        <p class="kicker">06 / Apex on location</p>
+        <h2>Performance gallery</h2>
+        <div id="photos"></div>
+      </section>
+      <section class="drive">
+        <p class="kicker">07 / Test drive</p>
+        <h2>Take the wheel</h2>
+        <p>Plan a virtual drive. Save a personal calendar reminder for the Apex tour.</p>
+        <form id="schedule">
+          <input required type="datetime-local" aria-label="Local date and time" /><button class="primary">
+            Save drive reminder <svg><use href="#download" /></svg>
+          </button>
+        </form>
+        <p id="receipt" role="status">No dealership reservation is made.</p>
+      </section>
+      <div class="end">
+        <a href="#stage" data-go="0" class="brand"
+          ><svg><use href="#emblem" /></svg>VELOCE</a
+        ><button data-go="0">Back to top ↑</button>
+      </div>
+    </article>
+    <dialog id="photo"><button aria-label="Close gallery">×</button><img alt="Apex film still" /></dialog>
+    <dialog id="pass" aria-labelledby="pass-heading">
+      <div class="sheet">
+        <button class="circle close" aria-label="Close">
+          <svg><use href="#x" /></svg>
+        </button>
+        <p class="kicker">Veloce / Concept studio</p>
+        <h2 id="pass-heading">Configure your Apex</h2>
+        <canvas
+          id="ticket"
+          width="1360"
+          height="720"
+          role="img"
+          aria-label="Your Apex configuration"
+        ></canvas>
+        <form>
+          <label
+            >Driver name<input name="driver" placeholder="Your name" maxlength="30" autocomplete="off"
+          /></label>
+          <label
+            >Drive mode<select name="mode">
+              <option>Strada</option>
+              <option>Sport</option>
+              <option>Corsa</option>
+            </select></label
+          >
+          <label
+            >Cabin trim<select name="trim">
+              <option>Black Alcantara</option>
+              <option>Rosso leather</option>
+              <option>Ivory leather</option>
+            </select></label
+          >
+          <label
+            >Wheels<select name="wheels">
+              <option>Graphite</option>
+              <option>Silver</option>
+              <option>Bronze</option>
+            </select></label
+          >
+          <p>Concept specifications. Your selections appear on your build card only.</p>
+          <button type="submit" class="primary">
+            Save configuration <svg><use href="#download" /></svg>
+          </button>
+        </form>
+      </div>
+    </dialog>
+  </body>
+</html>

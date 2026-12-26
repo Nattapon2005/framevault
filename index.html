@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a0f">
+<title>FrameVault — Motion templates & AI prompts</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap">
+<a class="brand" href="#top"><i aria-hidden="true"></i>FrameVault</a>
+<nav><a href="#top">Explore</a><a href="#library" data-mode="Templates">Templates</a><a href="#library" data-mode="Prompts">AI Prompts</a><a href="#faq">FAQ</a></nav>
+<button id="saved" aria-label="Saved templates"><svg viewBox="0 0 24 24"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4z"/></svg> Saved <span>0</span></button>
+<button class="primary" data-studio>Prompt Studio ↗</button>
+</header>
+<main>
+<section class="wrap showcase" aria-label="Featured projects">
+<div class="rail"></div>
+<div class="arrows"><h1>Featured experiences</h1><button id="back" aria-label="Previous projects">←</button><button id="ahead" aria-label="Next projects">→</button></div>
+</section>
+<section class="wrap tools" aria-label="Explore tools">
+<button class="studio" data-studio><strong>Prompt Studio</strong><small>Turn a template into a brief for your brand.</small><span>Build a prompt ↗</span></button>
+<button data-mode="Templates"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 10h18M10 10v10"/></svg>Templates<small>Download project files</small></button>
+<button data-mode="Prompts"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM8 9h8m-8 3h5"/></svg>AI Prompts<small>Copy a starting point</small></button>
+<button data-category="Cinematic"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>Cinematic<small>Scroll through films</small></button>
+<button data-category="3D"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>3D Worlds<small>Explore WebGL scenes</small></button>
+</section>
+<section id="library" class="wrap">
+<div class="heading"><h2>Templates</h2>
+<label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" placeholder="Search the library" aria-label="Search the library"><kbd>/</kbd></label></div>
+<div class="filters" role="group" aria-label="Filter library"></div>
+<div class="cards"></div>
+<div class="empty" hidden><p></p><button class="secondary" id="reset">View all templates</button></div>
+</section>
+<section class="wrap" id="faq">
+<h2>Common questions</h2>
+<details><summary>What’s in each download?</summary><p>Each ZIP includes the project files and assets. Open the template for setup instructions specific to its stack.</p></details>
+<details><summary>How do I use a prompt?</summary><p>Choose AI Prompts, open a project, and copy the brief into your coding assistant. Attach your own product images or video where the brief calls for them.</p></details>
+<details><summary>Where are my saved projects?</summary><p>Choose Saved at the top. Bookmarks stay in this browser on this device.</p></details>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><i></i>FrameVault</a><a href="#top">Back to top ↑</a></footer>
+<dialog aria-labelledby="title">
+<div class="bar"><h2 id="title"></h2><button id="close" aria-label="Close">×</button></div>
+<div id="panel"></div>
+<div class="controls"><button id="switch" class="secondary"></button><button id="copy" class="secondary">Copy prompt</button><a id="download" class="primary" download>Download ZIP ↓</a></div>
+</dialog>
+<div role="status" id="status"></div>
+<script src="app.js"></script>
+</body></html>

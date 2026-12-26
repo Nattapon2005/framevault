@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MORI — The Matcha Journey</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="gsap.min.js"></script><script src="ScrollTrigger.min.js"></script>
+</head>
+<body>
+<div id="tour">
+<main>
+<div id="poster"></div>
+<video muted playsinline preload="auto" aria-hidden="true"></video>
+<header>
+<button id="home" aria-label="Mori home"><svg viewBox="0 0 50 42" fill="currentColor"><path d="M24 40Q0 38 2 15Q22 16 24 40M26 40Q27 15 48 15Q50 38 26 40M25 28Q11 13 25 0Q39 13 25 28"/></svg>MORI</button>
+<nav aria-label="Scenes"></nav>
+<button id="book">Tea journal <span>↗</span></button>
+</header>
+<article aria-live="polite">
+<small></small><h1></h1><p></p>
+<button id="next"><b>↓</b><span></span></button>
+</article>
+<aside aria-label="Flight progress"></aside>
+<footer><button id="sound" aria-pressed="false">Sound off</button><button id="play">▷ Play tour</button><button id="menuLink">Tea menu ↓</button></footer>
+</main>
+</div>
+<div id="menu" role="region" aria-labelledby="menuTitle">
+  <div class="menuHeading">
+    <h2 id="menuTitle" tabindex="-1">MORI <em>Tea Menu</em></h2>
+    <button id="origin">Our tea in Uji ↗</button>
+  </div>
+  <div id="drinks"></div>
+  <button id="restart">↑ Back to the hills</button>
+</div>
+<dialog aria-label="Tea journal"><button id="close" aria-label="Close journal">×</button><div class="art"></div><section><small></small><h2></h2><p></p><div class="turn"><button id="prev">← Previous</button><button id="forward">Next →</button></div></section></dialog>
+<script src="ambience.js"></script>
+<script src="journey.js"></script>
+</body></html>
