@@ -40,3 +40,7 @@ for slug in ['etale','mori','supercar','orbita','arch-residence','turbofan-xray'
             for file in destination.iterdir():
                 z.write(file,file.name)
     print(slug,archive.stat().st_size)
+
+# Restore the documentation and file lists after rebuilding the source ZIPs.
+import subprocess, sys
+subprocess.run([sys.executable, '-B', str(root / 'package_guides.py')],check=True)
