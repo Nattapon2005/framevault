@@ -8,6 +8,31 @@ root = Path(__file__).resolve().parent
 guide = 'FRAMEVAULT.md'
 
 
+def export_source(project, archive, names):
+    # Keep the landing page small. Each project loads its own source on demand.
+    vendor = {'gsap.min.js', 'ScrollTrigger.min.js', 'three.mjs'}
+    files = {}
+    assets = []
+    for name in sorted(names):
+        if name.endswith('.md'):
+            continue
+        if name in vendor or name.endswith(('.mp4', '.webp', '.woff2', '.png')):
+            assets.append(name)
+            continue
+        body = archive.read(name).decode('utf-8-sig')
+        files[name] = body.replace('\r\r\n', '\n').replace('\r\n', '\n')
+    if project['id'] == 'supercar':
+        assets = ['film-public/frames/000.webp … 383.webp (384 WebP)'] + [
+            name for name in assets if not name.startswith('film-public/frames/')]
+    data = dict(files=files, assets=assets)
+    folder = root / 'rebuild'
+    folder.mkdir(exist_ok=True)
+    key = project['id']
+    (folder / (key + '.js')).write_text(
+        f'window.rebuildSources[{json.dumps(key)}] = ' +
+        json.dumps(data, ensure_ascii=False) + ';\n', encoding='utf8')
+
+
 def package(p):
     path = root / 'library' / (p['id'] + '.zip')
     temp = path.with_suffix('.zip.tmp')
@@ -39,6 +64,7 @@ def package(p):
             'Report changed paths, remaining assets needed, commands to run and results of checks. Flag anything you could not test.'
         ])
         p['build_prompt'] = website_prompts[p['id']]
+        export_source(p, source, names)
         extras = '\n\n'.join('\n\n'.join(['## ' + m['name'], m['prep'], m['prompt'], m['output']])
                               for m in media if m['project'] == p['id'])
         doc = '\n\n'.join([

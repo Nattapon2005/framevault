@@ -3,66 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f3ed">
+<meta name="theme-color" content="#090909">
 <title>FrameVault — Motion templates & AI prompts</title>
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
 <header class="shell">
   <a class="brand" href="#top"><img src="mark.svg" alt="">FrameVault</a>
-  <nav aria-label="Main"><a href="#templates">Templates</a><a href="#prompts">Prompts</a></nav>
+  <nav aria-label="Main"><a href="#templates" data-th="เทมเพลต">Templates</a><a href="#prompts" data-th="พรอมป์">Prompts</a></nav>
+  <div class="utilities"><button class="language" type="button">ไทย</button><a class="github" href="https://github.com/Nattapon2005/framevault" target="_blank" rel="noopener">GitHub ↗</a></div>
 </header>
-<main id="top">
-  <section class="hero shell">
-    <div class="hero-copy">
-      <h1>Build websites<br>that <em>move.</em></h1>
-      <p>Scroll-driven templates, interactive 3D, and the prompts to build them.</p>
-      <div class="hero-actions">
-        <a class="button primary" href="#templates">Explore the library ↓</a>
-        <a class="button" href="#prompts">Browse prompts ↗</a>
+<main>
+  <section class="hero">
+    <div class="sky" aria-hidden="true"><img src="orbita-hero.webp" fetchpriority="high" alt=""><canvas></canvas></div>
+    <div class="shell stage">
+      <div class="hero-copy">
+        <h1 data-th="สร้างเว็บ<br><em>ที่เคลื่อนไหว</em>">Build sites<br>in <em>motion.</em></h1>
+        <p data-th="เทมเพลตเว็บ 3D และแอนิเมชันตามการเลื่อน<br>พร้อมพรอมป์ AI และซอร์สโค้ดให้ดาวน์โหลดฟรี">Explore 3D and scroll-driven websites.<br>Get the AI prompts and source code for free.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#templates" data-th="ดูเทมเพลต ↓">Browse templates ↓</a>
+          <a class="button" href="#prompts" data-th="คลังพรอมป์ ↗">Prompt library ↗</a>
+        </div>
       </div>
-    </div>
-    <div class="hero-work" aria-label="Featured projects">
-      <a href="#prompt/supercar" class="tile left"><img src="library/supercar.jpg" alt=""><span>VELOCE <small>Canvas film</small></span></a>
-      <a href="#prompt/orbita" class="feature"><img src="orbita-hero.webp" alt="An explorer beneath Saturn’s rings"><span>ORBITA <small>WebGL journey</small></span></a>
-      <a href="#prompt/mori" class="tile right"><img src="library/mori.jpg" alt=""><span>MORI <small>Scroll film</small></span></a>
+      <div class="spotlight">
+        <a href="library/orbita/index.html" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>ORBITA<small data-th="เปิดเดโม WebGL ↗">Launch WebGL demo ↗</small></span></a>
+        <button id="motion" type="button" aria-pressed="false"></button>
+      </div>
     </div>
   </section>
   <section id="templates" class="shell library" aria-labelledby="library-title">
     <div class="section-head">
-      <div><h2 id="library-title">Template library</h2></div>
-      <label class="search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search templates" aria-label="Search templates"></label>
+      <div><h2 id="library-title" data-th="คลังเทมเพลต">Template library</h2></div>
+      <div class="filters" role="group" aria-label="Filter by type"></div>
+      <label class="search"><span aria-hidden="true"></span><input type="search" placeholder="Search templates" aria-label="Search templates"></label>
     </div>
-    <div class="filters" role="group" aria-label="Filter by type"></div>
     <div class="cards"></div>
-    <p id="empty" hidden>No matching templates.</p>
+    <p id="empty" hidden data-th="ไม่พบเทมเพลตที่ตรงกัน">No matching templates.</p>
   </section>
   <section id="prompts" class="shell prompts" aria-labelledby="prompt-title">
-    <h2 id="prompt-title">Website prompts</h2>
-    <p>Copy a complete brief with the layout, visual direction and interaction sequence for each website.</p>
+    <h2 id="prompt-title" data-th="พรอมป์สร้างเว็บ">Website prompts</h2>
+    <p data-th="เลือกพรอมป์ฉบับเต็มพร้อมโค้ดทีละไฟล์ หรือใช้บรีฟย่อเพื่อออกแบบต่อ มีทั้งภาษาไทยและอังกฤษ">Rebuild each site from a file-by-file prompt or adapt a short design brief. Available in Thai and English.</p>
     <div class="prompt-list"></div>
   </section>
 </main>
-<footer class="shell"><a class="brand" href="#top"><img src="mark.svg" alt="">FrameVault</a><a href="#top">Back to top ↑</a></footer>
+<footer class="shell"><a class="brand" href="#top"><img src="mark.svg" alt="">FrameVault</a><a href="#top" data-th="กลับด้านบน ↑">Back to top ↑</a></footer>
 <dialog aria-labelledby="detail-title">
   <div class="dialog-head">
     <div><h2 id="detail-title"></h2><p id="detail-stack"></p></div>
-    <button id="close" aria-label="Close prompt">×</button>
+    <button class="language" type="button">ไทย</button><button id="close" aria-label="Close prompt">×</button>
   </div>
   <div class="dialog-body">
-    <img id="detail-cover" alt="" width="960" height="570">
-    <pre id="prompt-text" lang="th"></pre>
+    <div class="overview">
+      <div>
+        <img id="detail-cover" alt="" width="960" height="570">
+        <p id="description"></p>
+        <p id="story"></p>
+        <h3 data-th="เหมาะกับ">Good for</h3><p id="uses"></p>
+      </div>
+      <aside>
+        <h3 data-th="รายละเอียดเทมเพลต">Template details</h3><dl id="facts"></dl>
+        <h3 data-th="เตรียมไฟล์">Prepare your files</h3><p id="prep"></p>
+        <details><summary data-th="วิธีเปิดในเครื่อง">Run locally</summary><p id="setup"></p><pre id="run"></pre></details>
+      </aside>
+    </div>
+    <section class="brief">
+      <div class="prompt-choice">
+        <label for="mode" data-th="พรอมป์สร้างเว็บ">Website prompt</label>
+        <select id="mode">
+          <option value="full" data-th="ฉบับเต็มพร้อมโค้ด">Full prompt with code</option>
+          <option value="brief" data-th="บรีฟย่อ">Short design brief</option>
+        </select>
+      </div>
+      <p id="instructions" aria-live="polite"></p>
+      <pre id="prompt-text" tabindex="0"></pre>
+      <details id="notes">
+        <summary data-th="โน้ตของฉัน">My notes</summary>
+        <textarea rows="4" id="note-text" aria-label="My notes"></textarea>
+        <p id="note-state"></p>
+        <button class="button" id="save-note" data-th="ดาวน์โหลดโน้ต ↓">Download notes ↓</button>
+      </details>
+    </section>
   </div>
   <div class="dialog-actions">
-    <button id="save-prompt" class="button">Prompt TXT ↓</button>
-    <a id="demo" class="button" target="_blank" rel="noopener">Live demo ↗</a>
-    <a id="download" class="button" download>Download ZIP ↓</a>
-    <button id="copy" class="button primary" autofocus>Copy prompt</button>
+    <button id="save-prompt" class="button" data-th="พรอมป์ TXT ↓">Prompt TXT ↓</button>
+    <a id="demo" class="button" target="_blank" rel="noopener" data-th="ดูเดโม ↗">Live demo ↗</a>
+    <a id="download" class="button" download data-th="ซอร์สโค้ด ZIP ↓">Source ZIP ↓</a>
+    <button id="copy" class="button primary">Copy prompt</button>
   </div>
 </dialog>
 <div id="status" role="status"></div>
 <script src="catalog.js"></script>
+<script src="content.js"></script>
+<script src="motion.js"></script>
 <script src="app.js"></script>
+<script src="prompts.js"></script>
 </body>
 </html>
